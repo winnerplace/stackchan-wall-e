@@ -3,9 +3,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>궤도 로봇 v2 조립 설명서</title>
+<title>궤도 로봇 v3 조립 설명서</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="StackChan 목 서보 하나로 좌우 링크 궤도를 돌리는 궤도 로봇 v2의 단계별 조립 설명서입니다. 스크롤하면 3D 조립 애니메이션이 함께 진행됩니다.">
+<meta name="claude:search" content="StackChan 목 서보 하나로 좌우 링크 궤도를 돌리는 궤도 로봇 v3의 단계별 조립 설명서입니다. 스크롤하면 3D 조립 애니메이션이 함께 진행됩니다.">
 <style>
 :root {
   --bench: #e9ecef; --card: #f8f9fa; --ink: #1d232c; --ink-soft: #5b6573; --line: #cfd5dc;
@@ -76,8 +76,8 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
     <section class="step" data-label="완성">
       <div class="card">
         <p class="eyebrow">조립 설명서</p>
-        <h1>궤도 로봇 v2</h1>
-        <p class="lead">StackChan 목 서보 하나로 좌우 궤도를 함께 돌리는 3D 프린트 베이스입니다. 나사와 접착제 없이 끼움과 C클립으로 조립합니다.</p>
+        <h1>궤도 로봇 v3</h1>
+        <p class="lead">StackChan 목 서보 하나로 좌우 궤도를 함께 돌리고, 머리를 위아래로 끄덕여 방향을 트는 3D 프린트 베이스입니다. 나사와 접착제 없이 끼움과 C클립으로 조립합니다.</p>
         <dl class="facts">
           <div><dt>출력 부품</dt><dd>__PARTS_TOTAL__개</dd></div>
           <div><dt>C클립</dt><dd>__CLIPS__개</dd></div>
@@ -108,7 +108,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="1단계">
       <div class="card">
-        <p class="eyebrow">1단계 / 10</p>
+        <p class="eyebrow">1단계 / 11</p>
         <h2>데크에 왼쪽 측판을 끼웁니다</h2>
         <ol>
           <li>데크를 스핀들(가운데 작은 원기둥)이 위로 오게 놓습니다.</li>
@@ -121,7 +121,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="2단계">
       <div class="card">
-        <p class="eyebrow">2단계 / 10</p>
+        <p class="eyebrow">2단계 / 11</p>
         <h2>기어를 자리에 놓고 오른쪽 측판을 끼웁니다</h2>
         <ol>
           <li>허브 일체형 스퍼를 데크 아래로 넣어, 기어 쪽이 왼쪽 측판 안쪽에 닿게 놓습니다. 긴 허브는 오른쪽을 향합니다.</li>
@@ -136,7 +136,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="3단계">
       <div class="card">
-        <p class="eyebrow">3단계 / 10</p>
+        <p class="eyebrow">3단계 / 11</p>
         <h2>가로 육각축을 꽂습니다</h2>
         <ol>
           <li>가로 육각축을 오른쪽 측판 바깥에서 꽂습니다. 스퍼, 피니언, 허브 일체형 스퍼, 왼쪽 측판 순으로 통과합니다.</li>
@@ -149,20 +149,23 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="4단계">
       <div class="card">
-        <p class="eyebrow">4단계 / 10</p>
-        <h2>뒤 바퀴축을 꽂습니다 (양쪽)</h2>
+        <p class="eyebrow">4단계 / 11</p>
+        <h2>클러치를 넣고 뒤 바퀴축을 꽂습니다</h2>
         <ol>
-          <li>스퍼 16T를 측판 안쪽 뒤 구멍 앞에 대고, 앞쪽 스퍼와 이가 맞물리게 놓습니다.</li>
-          <li>뒤 샤프트를 측판 바깥에서 꽂아 측판과 스퍼를 차례로 통과시킵니다.</li>
-          <li>안쪽 끝 홈에 C클립을 끼웁니다. 바깥으로 나온 샤프트에는 6단계에서 스프로킷이 들어갑니다.</li>
-        </ol>
-        <ul class="chips"><li class="accent">스퍼 16T <b>×2</b></li><li class="link">뒤 샤프트 <b>×2</b></li><li class="buy">C클립 <b>×2</b></li></ul>
+          <li>도그 스퍼 16T를 데크 아래에서 받침벽의 아치 틈으로 올려 넣습니다. 앞쪽 스퍼와 이가 맞물리도록 스퍼를 조금씩 돌리면서 올립니다. 도그(작은 돌기 3개)는 안쪽을 향합니다. 양쪽 모두 넣습니다.</li>
+          <li>클러치 링을 아래에서 브레이크 블록과 받침벽 사이로 올립니다. 링의 큰 홈(포켓)은 바깥을, 작은 이는 브레이크 블록을 향하게 하고, 링을 블록 쪽으로 붙여 둡니다.</li>
+          <li>뒤 샤프트를 측판 바깥에서 꽂아 측판, 도그 스퍼, 클러치 링을 차례로 통과시키고, 둥근 끝을 브레이크 블록 구멍에 끼웁니다. 링이 돌지 않으면 샤프트를 조금 돌려 육각 구멍을 맞춥니다.</li>
+          <li>블록 안쪽으로 나온 끝 홈에 C클립을 끼웁니다. 바깥으로 나온 샤프트에는 6단계에서 스프로킷이 들어갑니다.</li>
+          <li>두 링을 바깥쪽으로 밀어 포켓이 도그 스퍼의 도그에 물리게 합니다. 도그가 포켓에 들어가지 않으면 바퀴축을 손으로 조금 돌립니다.</li>
+          <li>포크 바를 데크 아래에서 올려, 위로 열린 U자 갈퀴가 두 링 가운데 홈을 감싸게 합니다. 기울어진 홈판이 오른쪽 뒤에 와야 합니다.</li>
+        <ul class="chips"><li class="accent">도그 스퍼 16T <b>×2</b></li><li class="accent">클러치 링 <b>×2</b></li><li class="chassis">포크 바 <b>×1</b></li><li class="link">뒤 샤프트 <b>×2</b></li><li class="buy">C클립 <b>×2</b></li></ul>
+        <p class="tip">도그 스퍼는 샤프트 위에서 따로 돌고, 클러치 링만 육각 구멍으로 샤프트와 함께 돕니다. 포크 바를 좌우로 밀어 보아 한쪽 링이 스퍼 도그에서 빠지고 반대쪽 링이 브레이크 이에 걸리면 맞게 들어간 것입니다. 도그와 포켓이 맞닿아 들어가지 않으면 바퀴를 손으로 조금 돌립니다.</p>
       </div>
     </section>
 
     <section class="step long" data-label="5단계">
       <div class="card">
-        <p class="eyebrow">5단계 / 10</p>
+        <p class="eyebrow">5단계 / 11</p>
         <h2>링크를 걸어 궤도 고리를 만듭니다 (양쪽)</h2>
         <p>링크는 핀 없이 서로 걸립니다. 한쪽 끝에는 양옆 너클 사이를 잇는 납작한 막대가 있고, 다른 끝의 가운데 너클은 안쪽(바퀴 쪽)이 트인 고리입니다.</p>
         <ol>
@@ -177,7 +180,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step long" data-label="6단계">
       <div class="card">
-        <p class="eyebrow">6단계 / 10</p>
+        <p class="eyebrow">6단계 / 11</p>
         <h2>바퀴를 고리에 넣고 한 번에 끼웁니다 (양쪽)</h2>
         <ol>
           <li>그라우저(바깥 돌기)가 바깥을 향하게 고리를 놓고, 뒤 스프로킷(9홈), 위 아이들러(7홈), 앞 아이들러(6홈)를 고리 안쪽의 제자리에 넣습니다.</li>
@@ -192,7 +195,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="7단계">
       <div class="card">
-        <p class="eyebrow">7단계 / 10</p>
+        <p class="eyebrow">7단계 / 11</p>
         <h2>바깥 지지판을 끼웁니다 (양쪽)</h2>
         <ol>
           <li>지지판의 두 구멍을 측판 고정 기둥 끝과 뒤 샤프트 끝에 함께 끼웁니다.</li>
@@ -205,7 +208,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="8단계">
       <div class="card">
-        <p class="eyebrow">8단계 / 10</p>
+        <p class="eyebrow">8단계 / 11</p>
         <h2>턴테이블을 얹습니다</h2>
         <ol>
           <li>크라운 이가 아래를 향하게 들고, 가운데 구멍을 데크 스핀들에 맞춰 내립니다.</li>
@@ -218,7 +221,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="9단계">
       <div class="card">
-        <p class="eyebrow">9단계 / 10</p>
+        <p class="eyebrow">9단계 / 11</p>
         <h2>요크 팔을 끼웁니다 (양쪽)</h2>
         <ol>
           <li>요크 팔을 측판 안쪽에 대고, 둥근 패드가 안쪽을 향하게 세웁니다.</li>
@@ -231,14 +234,30 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
 
     <section class="step" data-label="10단계">
       <div class="card">
-        <p class="eyebrow">10단계 / 10</p>
+        <p class="eyebrow">10단계 / 11</p>
         <h2>StackChan을 꽂습니다</h2>
         <ol>
+          <li>머리 옆판의 페그 2개를 StackChan 머리 양옆 구멍 3개 가운데 앞쪽 2개에 눌러 끼웁니다. 맨 뒤 구멍은 나중에 팔을 끼울 자리라 비워 둡니다. 레버가 달린 옆판이 오른쪽이고, 레버는 뒤를 향합니다.</li>
           <li>StackChan 받침대 바닥의 구멍 4개를 턴테이블 기둥 4개에 맞춰 내려 꽂습니다.</li>
-          <li>머리가 좌우 패드 사이에 들어갔는지 확인합니다.</li>
+          <li>머리 옆판이 좌우 요크 패드 사이에 들어갔는지 확인합니다.</li>
         </ol>
-        <ul class="chips"><li class="buy">StackChan(M5Stack 제품판) <b>×1</b></li></ul>
-        <p class="tip">머리는 패드에 막혀 좌우로 돌지 못하고, 위아래로만 끄덕일 수 있습니다. 충전할 때는 그대로 들어 올려 빼냅니다.</p>
+        <ul class="chips"><li class="gold">머리 옆판 R, L <b>×1씩</b></li><li class="buy">StackChan(M5Stack 제품판) <b>×1</b></li></ul>
+        <p class="tip">머리는 패드에 막혀 좌우로 돌지 못하고, 위아래로만 끄덕일 수 있습니다. 옆판은 머리와 함께 끄덕이고 패드 면을 따라 미끄러집니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="11단계">
+      <div class="card">
+        <p class="eyebrow">11단계 / 11</p>
+        <h2>조향 로드를 끼우고 C클립으로 막습니다</h2>
+        <ol>
+          <li>머리를 살짝 들어 레버가 수평이 되게 잡습니다(머리 피치 약 8°).</li>
+          <li>조향 로드를 아래 핀이 앞을 향하게 세워, 로봇 오른쪽 뒤에서 데크 뒤 브리지의 홈으로 밀어 넣습니다.</li>
+          <li>로드가 들어가면서 아래 핀은 포크 바의 기울어진 홈판에, 위 핀은 레버 끝의 갈래 홈에 함께 들어갑니다.</li>
+          <li>홈 옆 데크 뒷면의 짧은 기둥에 C클립을 끼워 로드가 뒤로 빠지지 않게 막습니다.</li>
+        </ol>
+        <ul class="chips"><li class="link">조향 로드 <b>×1</b></li><li class="buy">C클립 <b>×1</b></li></ul>
+        <p class="tip">머리를 위아래로 끄덕여 봅니다. 고개를 들면 로드가 내려가 포크 바가 왼쪽으로 가고, 숙이면 반대로 움직입니다.</p>
       </div>
     </section>
 
@@ -250,6 +269,8 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
           <li>목(요) 서보를 계속 돌리면 머리는 패드에 막혀 돌지 못하므로, 대신 받침대와 턴테이블이 돕니다.</li>
           <li>크라운 46T가 피니언 12T를 __RATIO__배 빠르게 돌리고, 스퍼 16T 두 쌍이 이 회전을 좌우 뒤 스프로킷에 1:1로 넘깁니다.</li>
           <li>턴테이블이 한 바퀴 돌 때 궤도는 약 __TRAVEL__ mm 나아갑니다(미끄럼이 없을 때).</li>
+          <li>머리 피치 __NEUTRAL__°에서는 양쪽 클러치가 물려 곧게 나아갑니다. 고개를 6° 더 들면 오른쪽 클러치가 빠지고 오른쪽 바퀴축에 브레이크가 걸려 오른쪽으로 돌고, 6° 숙이면 왼쪽이 멈춰 왼쪽으로 돕니다.</li>
+          <li>머리 피치는 펌웨어에서 0~15°로 제한합니다. 그 밖으로 돌리면 레버가 로드를 끝까지 밀어붙입니다.</li>
         </ol>
         <p class="tip">Strider 펌웨어로 목 서보를 연속 회전시키면 움직입니다. 방향이 반대로 나오면 조작 페이지의 전진과 후진을 바꿔 누릅니다. 주행 중에는 받침대가 계속 돌므로 USB 케이블을 빼 둡니다.</p>
       </div>
@@ -417,6 +438,7 @@ td.num, th.num { text-align: right; font-family: var(--font-data); white-space: 
     { az: 2.45, pol: 0.95, r: 320, t: [0, 20, 0] },
     { az: 2.6, pol: 1.1, r: 330, t: [0, 35, 0] },
     { az: 2.6, pol: 1.15, r: 380, t: [0, 55, 0] },
+    { az: 0.55, pol: 1.25, r: 300, t: [30, 35, 20] },
     { az: 2.2, pol: 1.2, r: 360, t: [0, 40, 0] },
   ];
   const view = { az: CAMERAS[0].az, pol: CAMERAS[0].pol, r: CAMERAS[0].r, t: new THREE.Vector3().fromArray(CAMERAS[0].t) };

@@ -29,13 +29,19 @@ SUPPORT = {"enable_support": "1", "support_type": "tree(auto)", "support_on_buil
 STRONG = {"wall_loops": "4", "sparse_infill_density": "40%"}
 PARTS = {
     "turntable_crown46_posts": ("Turntable (crown 46T + posts)", "accent", SUPPORT),
-    "deck": ("Deck", "frame", SUPPORT),
+    "deck": ("Deck", "frame", dict(SUPPORT, brim_type="outer_only", brim_width="5")),
     "side_plate_L": ("Side plate L", "frame", {}),
     "side_plate_R": ("Side plate R", "frame", {}),
     "outer_brace": ("Outer brace", "frame", {}),
     "track_link": ("Track link", "frame", {}),
     "pinion12": ("Pinion 12T", "accent", STRONG),
     "spur16": ("Spur 16T", "accent", STRONG),
+    "spur16_dog": ("Spur 16T + dogs", "accent", STRONG),
+    "clutch_ring": ("Clutch ring", "accent", STRONG),
+    "head_plate_R": ("Head plate R (lever)", "frame", {}),
+    "head_plate_L": ("Head plate L", "frame", {}),
+    "fork_bar": ("Fork bar", "frame", {}),
+    "steer_rod": ("Steering rod", "light", dict(STRONG, sparse_infill_density="100%")),
     "spur16_hub_L": ("Spur 16T + hub (left)", "accent", dict(STRONG, brim_type="outer_only", brim_width="5")),
     "sprocket_rear9": ("Rear sprocket 9", "accent", STRONG),
     "idler_top7": ("Top idler 7", "accent", {}),
@@ -45,7 +51,7 @@ PARTS = {
     "rear_shaft": ("Rear hex shaft", "light", dict(STRONG, sparse_infill_density="100%")),
     "clip": ("C-clip", "light", {}),
 }
-CLIP_COUNT = 12
+CLIP_COUNT = 13
 
 
 def manifold_of(mesh: trimesh.Trimesh) -> Manifold:
@@ -82,7 +88,7 @@ def write_project(path: Path, plates: list) -> None:
              'xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06">',
              f' <metadata name="Application">BambuStudio-{sb.BS_VERSION}</metadata>',
              ' <metadata name="BambuStudio:3mfVersion">1</metadata>',
-             ' <metadata name="Title">StackChan tracked robot v2</metadata>',
+             ' <metadata name="Title">StackChan tracked robot v3</metadata>',
              " <resources>"]
     items, config, plate_config, assemble = [], ['<?xml version="1.0" encoding="UTF-8"?>', "<config>"], [], []
     next_id = 1

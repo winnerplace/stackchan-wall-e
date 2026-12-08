@@ -1,42 +1,56 @@
 [
  {
   "plate": 1,
-  "name": "Frame",
+  "name": "Frame 1",
   "filament": 1,
-  "parts": 67,
+  "parts": 69,
   "contents": {
-   "Deck": 1,
-   "Side plate R": 1,
-   "Side plate L": 1,
+   "Track link": 60,
    "Yoke arm": 2,
    "Outer brace": 2,
-   "Track link": 60
+   "Head plate L": 1,
+   "Fork bar": 1,
+   "Deck": 1,
+   "Side plate L": 1,
+   "Head plate R (lever)": 1
   }
  },
  {
   "plate": 2,
-  "name": "Accent",
-  "filament": 2,
-  "parts": 12,
+  "name": "Frame 2",
+  "filament": 1,
+  "parts": 1,
   "contents": {
-   "Turntable (crown 46T + posts)": 1,
-   "Rear sprocket 9": 2,
-   "Top idler 7": 2,
-   "Spur 16T": 3,
-   "Spur 16T + hub (left)": 1,
-   "Pinion 12T": 1,
-   "Front idler 6": 2
+   "Side plate R": 1
   }
  },
  {
   "plate": 3,
+  "name": "Accent",
+  "filament": 2,
+  "parts": 14,
+  "contents": {
+   "Turntable (crown 46T + posts)": 1,
+   "Rear sprocket 9": 2,
+   "Top idler 7": 2,
+   "Spur 16T": 1,
+   "Spur 16T + hub (left)": 1,
+   "Spur 16T + dogs": 2,
+   "Pinion 12T": 1,
+   "Front idler 6": 2,
+   "Clutch ring": 2
+  }
+ },
+ {
+  "plate": 4,
   "name": "Shafts + clips",
   "filament": 3,
-  "parts": 15,
+  "parts": 17,
   "contents": {
    "Cross hex axle": 1,
    "Rear hex shaft": 2,
-   "C-clip": 12
+   "Steering rod": 1,
+   "C-clip": 13
   }
  },
  {

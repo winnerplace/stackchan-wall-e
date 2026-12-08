@@ -29,11 +29,11 @@
  "track_height_mm": 45.2,
  "track_length_mm": 69.4,
  "body_bottom_above_ground": 40.1,
- "height_to_body_top": 94.1,
+ "height_to_body_top": 98.5,
  "width_mm": 129.4,
  "lowest_non_track": [
-  "sprocket_R",
-  -0.33391320048926154
+  "fork_bar",
+  -0.3741479068994522
  ],
  "crown": {
   "max_overlap_mm3_over_one_tooth": 0.0,
@@ -127,46 +127,233 @@
   "back_bend_stops_before_unlock": true,
   "assembly_fold_reachable": true
  },
+ "clutch_steering": {
+  "arm_hole_blockers": [],
+  "neutral_pitch_deg": 8.0,
+  "steer_range_deg": [
+   2.0,
+   14.0
+  ],
+  "lever_mm": 30.2,
+  "rod_travel_mm": 3.17,
+  "slot_ratio": 0.756,
+  "drive_releases_at_deg": 2.51,
+  "brake_engages_at_deg": 3.51,
+  "rod_blocked_from_backing_out": true,
+  "rod_back_travel_mm": 1.56,
+  "bottom_pin_left_in_bracket_mm": 2.24,
+  "rod_insert_path_hits": {},
+  "rod_clip_hits": [],
+  "turntable_vs_clutch_frame_hits": [],
+  "fork_lowest_z": -0.37,
+  "mechanical_pitch_limits_deg": [
+   -0.98,
+   15.12
+  ],
+  "dog_entry_window_fraction": 0.333,
+  "assembly_paths": {
+   "spur2_R_from_below_rolling": {},
+   "spur2_L_from_below_rolling": {},
+   "clutch_ring_R_from_below": {},
+   "clutch_ring_L_from_below": {},
+   "rear_shaft_R_from_outside": {},
+   "rear_shaft_L_from_outside": {},
+   "fork_bar_from_below": {},
+   "all_clear": true
+  },
+  "poses": {
+   "-8.0": {
+    "head_pitch_deg": 0.0,
+    "rod_dz_mm": 4.24,
+    "bar_shift_mm": 2.4,
+    "right": {
+     "state": "drive",
+     "dog_engage_mm": 3.4,
+     "brake_engage_mm": 0.0
+    },
+    "left": {
+     "state": "brake",
+     "dog_engage_mm": 0.0,
+     "brake_engage_mm": 1.0
+    },
+    "locks_when_turned_15deg": {
+     "R": true,
+     "L": true
+    },
+    "interference": []
+   },
+   "-6.0": {
+    "head_pitch_deg": 2.0,
+    "rod_dz_mm": 3.17,
+    "bar_shift_mm": 2.4,
+    "right": {
+     "state": "drive",
+     "dog_engage_mm": 3.4,
+     "brake_engage_mm": 0.0
+    },
+    "left": {
+     "state": "brake",
+     "dog_engage_mm": 0.0,
+     "brake_engage_mm": 1.0
+    },
+    "locks_when_turned_15deg": {
+     "R": true,
+     "L": true
+    },
+    "interference": []
+   },
+   "-3.0": {
+    "head_pitch_deg": 5.0,
+    "rod_dz_mm": 1.58,
+    "bar_shift_mm": 1.2,
+    "right": {
+     "state": "drive",
+     "dog_engage_mm": 2.2,
+     "brake_engage_mm": 0.0
+    },
+    "left": {
+     "state": "free",
+     "dog_engage_mm": 0.0,
+     "brake_engage_mm": 0.0
+    },
+    "locks_when_turned_15deg": {
+     "R": true
+    },
+    "interference": []
+   },
+   "+0.0": {
+    "head_pitch_deg": 8.0,
+    "rod_dz_mm": -0.0,
+    "bar_shift_mm": -0.0,
+    "right": {
+     "state": "drive",
+     "dog_engage_mm": 1.0,
+     "brake_engage_mm": 0.0
+    },
+    "left": {
+     "state": "drive",
+     "dog_engage_mm": 1.0,
+     "brake_engage_mm": 0.0
+    },
+    "locks_when_turned_15deg": {
+     "R": true,
+     "L": true
+    },
+    "interference": []
+   },
+   "+3.0": {
+    "head_pitch_deg": 11.0,
+    "rod_dz_mm": -1.58,
+    "bar_shift_mm": -1.2,
+    "right": {
+     "state": "free",
+     "dog_engage_mm": 0.0,
+     "brake_engage_mm": 0.0
+    },
+    "left": {
+     "state": "drive",
+     "dog_engage_mm": 2.2,
+     "brake_engage_mm": 0.0
+    },
+    "locks_when_turned_15deg": {
+     "L": true
+    },
+    "interference": []
+   },
+   "+6.0": {
+    "head_pitch_deg": 14.0,
+    "rod_dz_mm": -3.17,
+    "bar_shift_mm": -2.4,
+    "right": {
+     "state": "brake",
+     "dog_engage_mm": 0.0,
+     "brake_engage_mm": 1.0
+    },
+    "left": {
+     "state": "drive",
+     "dog_engage_mm": 3.4,
+     "brake_engage_mm": 0.0
+    },
+    "locks_when_turned_15deg": {
+     "R": true,
+     "L": true
+    },
+    "interference": []
+   },
+   "+7.0": {
+    "head_pitch_deg": 15.0,
+    "rod_dz_mm": -3.71,
+    "bar_shift_mm": -2.4,
+    "right": {
+     "state": "brake",
+     "dog_engage_mm": 0.0,
+     "brake_engage_mm": 1.0
+    },
+    "left": {
+     "state": "drive",
+     "dog_engage_mm": 3.4,
+     "brake_engage_mm": 0.0
+    },
+    "locks_when_turned_15deg": {
+     "R": true,
+     "L": true
+    },
+    "interference": []
+   }
+  }
+ },
  "rotating_sweep_hits": [],
  "turntable_clearance_hits": [],
  "mated_overlap_mm3": {
-  "outer_brace_R/side_plate_R": -0.0,
-  "outer_brace_L/side_plate_L": 0.0,
-  "rear_shaft_R/side_plate_R": 0.0,
-  "axle/spur1_L": 0.0,
-  "idler_front_L/side_plate_L": 0.0,
-  "deck/turntable": 0.0,
-  "rear_shaft_R/spur2_R": 0.0,
-  "rear_shaft_L/spur2_L": 0.0,
-  "idler_front_R/side_plate_R": 0.0,
-  "axle/side_plate_R": 0.0,
-  "side_plate_R/yoke_R": -0.0,
-  "deck/side_plate_L": 0.0,
-  "outer_brace_L/rear_shaft_L": 0.0,
-  "axle/side_plate_L": 0.0,
-  "rear_shaft_R/sprocket_R": 0.0,
-  "idler_top_R/side_plate_R": 0.0,
   "axle/pinion": 0.0,
-  "deck/side_plate_R": -0.0,
+  "rear_shaft_L/spur2_L": 0.0,
+  "outer_brace_L/side_plate_L": 0.0,
+  "deck/rear_shaft_L": 0.0,
+  "deck/turntable": 0.0,
   "side_plate_L/yoke_L": -0.0,
+  "axle/spur1_L": 0.0,
+  "idler_top_R/side_plate_R": 0.0,
+  "axle/side_plate_L": 0.0,
+  "rear_shaft_R/side_plate_R": 0.0,
+  "idler_front_R/side_plate_R": 0.0,
+  "rear_shaft_R/spur2_R": 0.0,
+  "clutch_ring_L/rear_shaft_L": 0.0,
+  "axle/side_plate_R": 0.0,
+  "outer_brace_L/rear_shaft_L": 0.0,
+  "deck/rear_shaft_R": 0.0,
+  "rear_shaft_R/sprocket_R": 0.0,
   "rear_shaft_L/side_plate_L": 0.0,
-  "axle/spur1_R": 0.0,
+  "deck/side_plate_R": 0.0,
+  "side_plate_R/yoke_R": -0.0,
+  "outer_brace_R/side_plate_R": -0.0,
+  "clutch_ring_R/rear_shaft_R": 0.0,
   "rear_shaft_L/sprocket_L": 0.0,
+  "head_plate_L/sc_head": -0.0,
+  "idler_front_L/side_plate_L": 0.0,
+  "outer_brace_R/rear_shaft_R": 0.0,
+  "axle/spur1_R": 0.0,
+  "head_plate_R/sc_head": -0.0,
   "idler_top_L/side_plate_L": 0.0,
-  "outer_brace_R/rear_shaft_R": 0.0
+  "deck/side_plate_L": 0.0
  },
  "interference": [],
  "chain_closing_pair_overlap_mm3": {
   "R": 3.392,
   "L": 3.392
  },
- "c_clips": 12,
+ "c_clips": 13,
  "bed_contact_mm2": {
   "turntable_crown46_posts_x1": 242.8,
   "pinion12_x1": 128.7,
-  "spur16_x3": 146.0,
+  "spur16_x1": 146.0,
+  "spur16_dog_x2": 137.3,
+  "clutch_ring_x2": 29.4,
+  "head_plate_R_x1": 560.3,
+  "head_plate_L_x1": 397.6,
+  "steer_rod_x1": 177.1,
+  "fork_bar_x1": 229.6,
   "spur16_hub_L_x1": 146.0,
-  "deck_x1": 1204.6,
+  "deck_x1": 92.9,
   "side_plate_R_x1": 1798.6,
   "side_plate_L_x1": 1798.6,
   "yoke_arm_x2": 752.4,
@@ -175,27 +362,33 @@
   "idler_top7_x2": 173.9,
   "idler_front6_x2": 131.0,
   "axle_x1": 306.4,
-  "rear_shaft_x2": 77.8,
+  "rear_shaft_x2": 125.7,
   "track_link_x56": 18.0
  },
  "stackchan_lift_hits": {},
  "post_vs_base_overlap_mm3": -0.0,
- "parts_printed": 78,
+ "parts_printed": 84,
  "print_volume_cm3": {
   "turntable_crown46_posts_x1": 13.865,
   "pinion12_x1": 0.971,
-  "spur16_x3": 0.511,
+  "spur16_x1": 0.511,
+  "spur16_dog_x2": 0.575,
+  "clutch_ring_x2": 0.315,
+  "head_plate_R_x1": 1.2,
+  "head_plate_L_x1": 0.875,
+  "steer_rod_x1": 0.545,
+  "fork_bar_x1": 0.824,
   "spur16_hub_L_x1": 2.512,
-  "deck_x1": 12.667,
+  "deck_x1": 13.916,
   "side_plate_R_x1": 6.948,
   "side_plate_L_x1": 6.948,
-  "yoke_arm_x2": 3.124,
+  "yoke_arm_x2": 3.028,
   "sprocket_rear9_x2": 2.275,
   "outer_brace_x2": 0.561,
   "idler_top7_x2": 1.254,
   "idler_front6_x2": 0.785,
   "axle_x1": 2.703,
-  "rear_shaft_x2": 0.809,
+  "rear_shaft_x2": 1.315,
   "track_link_x56": 0.179
  }
 }

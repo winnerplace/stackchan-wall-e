@@ -22,7 +22,7 @@ c = ev4.c
 PACK_OUT = 40.0
 
 STEP_HERO, STEP_PARTS = 0, 1
-STEP_LEFT, STEP_GEARS, STEP_AXLE, STEP_REAR, STEP_LOOP, STEP_TRACK, STEP_BRACE, STEP_TABLE, STEP_YOKE, STEP_SC, STEP_DRIVE = range(2, 13)
+STEP_LEFT, STEP_GEARS, STEP_AXLE, STEP_REAR, STEP_LOOP, STEP_TRACK, STEP_BRACE, STEP_TABLE, STEP_YOKE, STEP_SC, STEP_STEER, STEP_DRIVE = range(2, 14)
 
 FIXED = {
     "deck": (STEP_LEFT, 0, 2, (0, 0, 45)),
@@ -33,6 +33,8 @@ FIXED = {
     "side_plate_R": (STEP_GEARS, 3, 4, (70, 0, 0)),
     "axle": (STEP_AXLE, 0, 1, (130, 0, 0)),
     "turntable": (STEP_TABLE, 0, 1, (0, 0, 70)),
+    "fork_bar": (STEP_REAR, 3, 4, (0, 0, -45)),
+    "steer_rod": (STEP_STEER, 0, 1, (0, -45, 0)),
 }
 
 
@@ -46,7 +48,10 @@ def assembly(inst: dict) -> dict:
         step, order, count, origin = FIXED[name]
         return dict(step=step, start=0.12 + 0.55 * order / count, span=0.24, origin=list(origin))
     if name.startswith("sc_"):
-        return dict(step=STEP_SC, start=0.12, span=0.3, origin=[0, 0, 110])
+        return dict(step=STEP_SC, start=0.4, span=0.3, origin=[0, 0, 110])
+    if name.startswith("head_plate"):
+        sx = side_of(name)
+        return dict(step=STEP_SC, start=0.4, span=0.3, origin=[0, 0, 110], pre=[STEP_SC, 0.05 + 0.08 * (sx < 0)])
     if "chain" in inst:
         side, j = inst["chain"]
         appear = 0.08 + 0.8 * j / c.LINKS_PER_SIDE + (0.0 if side > 0 else 0.01)
@@ -58,8 +63,9 @@ def assembly(inst: dict) -> dict:
         if name.startswith(prefix):
             return dict(step=STEP_TRACK, start=0.45, span=0.3, origin=[sx * PACK_OUT, 0, 0], pre=[STEP_TRACK, 0.08 + 0.08 * k + 0.02 * order])
     table = {
-        "spur2": (STEP_REAR, 0, 2, (0, 0, -40)),
-        "rear_shaft": (STEP_REAR, 1, 2, (sx * 70, 0, 0)),
+        "spur2": (STEP_REAR, 0, 4, (0, 0, -40)),
+        "clutch_ring": (STEP_REAR, 1, 4, (0, 0, -45)),
+        "rear_shaft": (STEP_REAR, 2, 4, (sx * 70, 0, 0)),
         "outer_brace": (STEP_BRACE, 0, 1, (sx * 40, 0, 0)),
         "yoke": (STEP_YOKE, 0, 1, (-sx * 8, 0, 45)),
     }
@@ -102,6 +108,7 @@ def main():
         "__TRAVEL__": f'{tracks["travel_per_turntable_rev_mm"]:.0f}',
         "__RATIO__": f'{tracks["crown"]["ratio"]:.2f}',
         "__WIDTH__": f'{tracks["width_mm"]:.0f}',
+        "__NEUTRAL__": f'{tracks["clutch_steering"]["neutral_pitch_deg"]:.0f}',
     }
     for key, value in replacements.items():
         if key not in template:
