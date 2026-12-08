@@ -3,11 +3,12 @@
   "plate": 1,
   "name": "Frame",
   "filament": 1,
-  "parts": 65,
+  "parts": 67,
   "contents": {
    "Deck": 1,
    "Side plate R": 1,
    "Side plate L": 1,
+   "Yoke arm": 2,
    "Outer brace": 2,
    "Track link": 60
   }
@@ -31,9 +32,8 @@
   "plate": 3,
   "name": "Shafts + clips",
   "filament": 3,
-  "parts": 17,
+  "parts": 15,
   "contents": {
-   "Yoke arm": 2,
    "Cross hex axle": 1,
    "Rear hex shaft": 2,
    "C-clip": 12

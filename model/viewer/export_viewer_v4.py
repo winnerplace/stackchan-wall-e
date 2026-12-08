@@ -30,6 +30,7 @@ CHAIN_STEPS = 40
 RATIO = c.CROWN_Z / c.PINION_Z
 VIEWER_CUT_POSES = 12
 LINK_SPREAD = 14.0
+YOKE_COLOR = "#1b1c1f"
 
 
 def kr_tables():
@@ -201,8 +202,7 @@ def build_data():
     pins, _ = c.chain_pins()
     psi = {w["name"]: c.wheel_phase(w, pins)[0] for w in c.WHEELS}
     p1, p2 = c.spur_phases()
-    roles = base["roles"]
-    gold = c.COLORS["panel"]
+    roles = dict(base["roles"], yoke=YOKE_COLOR)
     parts = {k: v for k, v in base["parts"].items() if k.startswith("sc_")}
     for key in parts:
         if key in PART_LABELS:
@@ -218,7 +218,7 @@ def build_data():
     add_part("deck", c.deck(), roles["chassis"], "chassis", [0, 0, -1])
     add_part("side_plate", c.side_plate(), roles["chassis"], "chassis", [1, 0, 0])
     add_part("outer_brace", c.outer_brace(), roles["chassis"], "chassis", [1, 0, 0])
-    add_part("yoke", c.yoke_arm(), gold, None, [0, 1, 0])
+    add_part("yoke", c.yoke_arm(), roles["yoke"], "yoke", [0, 1, 0])
     add_part("sprocket", c.rear_sprocket(psi["rear"]).translate((0, c.REAR_Y, c.AXLE_Z)), roles["accent"], "accent", [1, 0, 0])
     for n in ("top", "front"):
         w = c.WHEEL[n]
@@ -345,6 +345,20 @@ def main():
     for old, new in camera_edits:
         if template.count(old) != 1:
             raise SystemExit(f"camera edit target not found: {old[:50]}")
+        template = template.replace(old, new)
+    color_edits = [
+        ('<code id="color-link-out"></code></label>',
+         '<code id="color-link-out"></code></label>\n          <label class="color" for="color-yoke"><input type="color" id="color-yoke"><span><b>요크 팔</b><small>StackChan 머리를 잡는 좌우 팔</small></span><code id="color-yoke-out"></code></label>'),
+        ('const ROLES = ["chassis", "accent", "link"];', 'const ROLES = ["chassis", "accent", "link", "yoke"];'),
+        ("button.addEventListener(\"click\", () => { ROLES.forEach((role, i) => { colors[role] = preset[i + 1]; }); applyColors(true); });",
+         "button.addEventListener(\"click\", () => { ROLES.forEach((role, i) => { if (preset[i + 1]) colors[role] = preset[i + 1]; }); applyColors(true); });"),
+        ("ROLES.every((role, i) => preset[i + 1].toLowerCase() === colors[role].toLowerCase())",
+         "ROLES.every((role, i) => !preset[i + 1] || preset[i + 1].toLowerCase() === colors[role].toLowerCase())"),
+        ('"\\nlink: " + colors.link;', '"\\nlink: " + colors.link + "\\nyoke: " + colors.yoke;'),
+    ]
+    for old, new in color_edits:
+        if template.count(old) != 1:
+            raise SystemExit(f"color edit target not found: {old[:50]}")
         template = template.replace(old, new)
     anchor = "    const exploded = state.explode > 0.001;"
     move = "    const a = Math.floor(frame), t = frame - a;\n"

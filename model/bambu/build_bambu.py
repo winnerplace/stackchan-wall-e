@@ -40,7 +40,7 @@ PARTS = {
     "sprocket_rear9": ("Rear sprocket 9", "accent", STRONG),
     "idler_top7": ("Top idler 7", "accent", {}),
     "idler_front6": ("Front idler 6", "accent", {}),
-    "yoke_arm": ("Yoke arm", "light", {}),
+    "yoke_arm": ("Yoke arm", "frame", {}),
     "axle": ("Cross hex axle", "light", dict(STRONG, sparse_infill_density="100%")),
     "rear_shaft": ("Rear hex shaft", "light", dict(STRONG, sparse_infill_density="100%")),
     "clip": ("C-clip", "light", {}),
