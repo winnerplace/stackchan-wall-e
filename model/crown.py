@@ -34,8 +34,11 @@ KNUCKLE_R = 1.8
 KNUCKLE_CUT = 2.15
 KNUCKLE_GAP = 0.35
 OUTER_KNUCKLE_W = 3.0
-PIN_TIGHT_R = 0.9
-PIN_FREE_R = 1.0
+BAR_R = 0.95
+BAR_T = 0.9
+HOOK_R = BAR_R + 0.15
+SLOT_W = 1.4
+BED_TRIM = 0.3
 GROUSER_H = 1.0
 GROUSER_W = 2.0
 SEAT_R = KNUCKLE_R + 0.2
@@ -431,13 +434,67 @@ def track_link() -> Manifold:
     body = knuckles + d.rect(0, TRACK_PITCH, 0, KNUCKLE_R)
     cut0, cut1 = d.circle(KNUCKLE_CUT, 0, 0), d.circle(KNUCKLE_CUT, TRACK_PITCH, 0)
     ox, gap, w = OUTER_KNUCKLE_W, KNUCKLE_GAP, LINK_W
+    hook = body - cut1 - d.circle(HOOK_R, 0, 0) - d.rect(-SLOT_W / 2, SLOT_W / 2, -KNUCKLE_R - 1, 0)
     link = d.plate_yz(body - cut0 - cut1, 0, w)
-    link += d.plate_yz(body - cut1, ox + gap, w - ox - gap)
+    link += d.plate_yz(hook, ox + gap, w - ox - gap)
     link += d.plate_yz(body - cut0, 0, ox) + d.plate_yz(body - cut0, w - ox, w)
+    link += d.plate_yz(link_bar(), ox - 0.01, w - ox + 0.01)
     link += d.box(0, w, TRACK_PITCH / 2 - GROUSER_W / 2, TRACK_PITCH / 2 + GROUSER_W / 2, KNUCKLE_R - 0.05, KNUCKLE_R + GROUSER_H)
-    link -= d.cyl_x(PIN_TIGHT_R, -1, w + 1, 0, 0)
-    link -= d.cyl_x(PIN_FREE_R, -1, w + 1, TRACK_PITCH, 0)
+    link -= d.box(-1, w + 1, -KNUCKLE_R - 1, TRACK_PITCH + KNUCKLE_R + 1, -KNUCKLE_R - 1, -KNUCKLE_R + BED_TRIM)
     return link
+
+
+def link_bar():
+    return d.circle(BAR_R, TRACK_PITCH, 0) ^ d.rect(TRACK_PITCH - BAR_R - 1, TRACK_PITCH + BAR_R + 1, -BAR_T / 2, BAR_T / 2)
+
+
+def joint_frame(deg: float, slide: float = 0.0) -> np.ndarray:
+    a = math.radians(deg)
+    return d.mat([[1, 0, 0, 0], [0, math.cos(a), -math.sin(a), TRACK_PITCH + slide], [0, math.sin(a), math.cos(a), 0]])
+
+
+def lock_margin(deg: float) -> float:
+    pts = np.vstack([np.asarray(p) for p in link_bar().to_polygons()]) - (TRACK_PITCH, 0)
+    a = math.radians(deg)
+    return float(np.max(np.abs(pts @ np.array((math.cos(a), math.sin(a)))))) - SLOT_W / 2
+
+
+def joint_angles(pins) -> list:
+    out = []
+    for k in range(len(pins)):
+        p, q, r = pins[k], pins[(k + 1) % len(pins)], pins[(k + 2) % len(pins)]
+        t, u = q - p, r - q
+        out.append(math.degrees(math.atan2(t[0] * u[1] - t[1] * u[0], t @ u)))
+    return out
+
+
+def link_lock_check(link: Manifold, pins, bends: dict) -> dict:
+    windows, start = [], None
+    for deg in range(-180, 181):
+        if lock_margin(deg) <= 0 and start is None:
+            start = deg
+        if lock_margin(deg) > 0 and start is not None:
+            windows.append([start, deg - 1])
+            start = None
+    joints = joint_angles(pins)
+    back = 0
+    while back + 1 in bends and bends[back + 1] <= 0.01:
+        back += 1
+    fold = 0
+    while fold - 1 in bends and bends[fold - 1] <= 0.01:
+        fold -= 1
+    slide = max(overlap(link, d.apply(link, joint_frame(-90, s / 10))) for s in range(0, 27))
+    return dict(
+        slot_mm=SLOT_W, bar_mm=[2 * BAR_R, BAR_T], hook_bore_mm=2 * HOOK_R,
+        unlock_windows_deg=windows, bend_free_deg=[fold, back],
+        chain_joint_deg=[round(min(joints), 1), round(max(joints), 1)],
+        min_lock_margin_mm=round(min(lock_margin(a) for a in joints), 3),
+        straight_lock_margin_mm=round(lock_margin(0), 3),
+        insertion_slide_max_overlap_mm3=round(slide, 4),
+        all_joints_locked=all(lock_margin(a) > 0 for a in joints),
+        back_bend_stops_before_unlock=all(back < w[0] for w in windows if w[0] > 0),
+        assembly_fold_reachable=any(lo <= -90 <= hi for lo, hi in windows) and fold <= -90,
+    )
 
 
 def link_frame(p, q, x0: float) -> np.ndarray:
@@ -456,10 +513,8 @@ def chain_world(link: Manifold, pins) -> list:
 
 def bend_test(link: Manifold) -> dict:
     out = {}
-    for deg in range(-90, 91):
-        a = math.radians(deg)
-        frame = d.mat([[1, 0, 0, 0], [0, math.cos(a), -math.sin(a), TRACK_PITCH], [0, math.sin(a), math.cos(a), 0]])
-        out[deg] = round((link ^ d.apply(link, frame)).volume(), 3)
+    for deg in range(-180, 181):
+        out[deg] = round((link ^ d.apply(link, joint_frame(deg))).volume(), 3)
     return out
 
 
@@ -647,7 +702,7 @@ def main() -> None:
         "idler_front6_x2": (idlers["front"], to_x_up),
         "axle_x1": (axle, lay_flat(axle)),
         "rear_shaft_x2": (rear_shaft, lay_flat(rear_shaft)),
-        f"track_link_x{2 * LINKS_PER_SIDE}": (link, to_x_up),
+        f"track_link_x{2 * LINKS_PER_SIDE}": (link, np.eye(4)),
     }
     for name, (shape, m) in parts.items():
         s = d.apply(shape, m)
@@ -746,8 +801,7 @@ def main() -> None:
 
     engage = {n: engagement(WHEEL[n], pins, (lambda a, n=n: rear_sprocket(a) if n == "rear" else idler_part(n, a)), link)
               for n in ("rear", "top", "front")}
-    bends = bend_test(link)
-    free = [deg for deg, v in bends.items() if v <= 0.01]
+    lock = link_lock_check(link, pins, bend_test(link))
     chain_lo = min(float(c.bounding_box()[2]) for c in link_r)
     chain_hi = max(float(c.bounding_box()[5]) for c in link_r)
     chain_y = [float(c.bounding_box()[1]) for c in link_r] + [float(c.bounding_box()[4]) for c in link_r]
@@ -763,11 +817,10 @@ def main() -> None:
         width_mm=round(width, 1), lowest_non_track=lowest,
         crown=crown_check(table), spur=spur_check(), tooth_engagement=engage,
         teeth_phase={k: dict(seated=v[1], err_deg=round(v[2], 4)) for k, v in phases.items()},
-        phase_sweep_max_overlap_mm3=phase_sweep, bend_free_deg=[min(free), max(free)],
+        phase_sweep_max_overlap_mm3=phase_sweep, link_lock=lock,
         rotating_sweep_hits=sweep_hits, turntable_clearance_hits=rotor_clear_hits, mated_overlap_mm3=mated, interference=hits,
         chain_closing_pair_overlap_mm3=closing,
         c_clips=2 + 2 * 2 + 2 * 2 + 2,
-        track_pins=dict(count=2 * LINKS_PER_SIDE, diameter_mm=1.75, length_mm=LINK_W, material="PLA 필라멘트"),
         bed_contact_mm2={k: round(bed_contact_mm2(*v), 1) for k, v in parts.items()},
         stackchan_lift_hits=stackchan_lift_hits, post_vs_base_overlap_mm3=posts_in_holes,
         parts_printed=sum(int(n.rsplit("_x", 1)[1]) for n in parts),

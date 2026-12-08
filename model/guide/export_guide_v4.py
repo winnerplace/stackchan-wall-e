@@ -10,6 +10,7 @@ parser.add_argument("--tracks", required=True)
 parser.add_argument("--build", required=True)
 parser.add_argument("--kr-exporter", required=True)
 parser.add_argument("--out", required=True)
+parser.add_argument("--spare-links", type=int, default=4)
 args = parser.parse_args()
 
 sys.argv = [sys.argv[0], "--strider", args.strider, "--tracks", args.tracks, "--build", args.build,
@@ -18,9 +19,10 @@ sys.path.insert(0, str(Path(args.tracks) / "viewer"))
 import export_viewer_v4 as ev4  # noqa: E402
 
 c = ev4.c
+PACK_OUT = 40.0
 
 STEP_HERO, STEP_PARTS = 0, 1
-STEP_LEFT, STEP_GEARS, STEP_AXLE, STEP_REAR, STEP_IDLER, STEP_TRACK, STEP_BRACE, STEP_TABLE, STEP_YOKE, STEP_SC, STEP_DRIVE = range(2, 13)
+STEP_LEFT, STEP_GEARS, STEP_AXLE, STEP_REAR, STEP_LOOP, STEP_TRACK, STEP_BRACE, STEP_TABLE, STEP_YOKE, STEP_SC, STEP_DRIVE = range(2, 13)
 
 FIXED = {
     "deck": (STEP_LEFT, 0, 2, (0, 0, 45)),
@@ -47,18 +49,17 @@ def assembly(inst: dict) -> dict:
         return dict(step=STEP_SC, start=0.12, span=0.3, origin=[0, 0, 110])
     if "chain" in inst:
         side, j = inst["chain"]
-        is_pin = inst["part"] == "track_pin"
-        start = 0.06 + 0.8 * j / c.LINKS_PER_SIDE + (0.012 if is_pin else 0.0) + (0.0 if side > 0 else 0.004)
-        origin = [side * (26.0 if is_pin else 34.0), 0.0, 0.0]
-        return dict(step=STEP_TRACK, start=start, span=0.045, origin=origin)
+        appear = 0.08 + 0.8 * j / c.LINKS_PER_SIDE + (0.0 if side > 0 else 0.01)
+        return dict(step=STEP_TRACK, start=0.45, span=0.3, origin=[side * PACK_OUT, 0.0, 0.0], pre=[STEP_LOOP, appear])
     sx = side_of(name)
     order = 0 if name.endswith("_R") else 1
+    wheels = {"sprocket": 0, "idler_top": 1, "idler_front": 2}
+    for prefix, k in wheels.items():
+        if name.startswith(prefix):
+            return dict(step=STEP_TRACK, start=0.45, span=0.3, origin=[sx * PACK_OUT, 0, 0], pre=[STEP_TRACK, 0.08 + 0.08 * k + 0.02 * order])
     table = {
-        "spur2": (STEP_REAR, 0, 3, (0, 0, -40)),
-        "sprocket": (STEP_REAR, 1, 3, (sx * 40, 0, 0)),
-        "rear_shaft": (STEP_REAR, 2, 3, (sx * 70, 0, 0)),
-        "idler_top": (STEP_IDLER, 0, 2, (sx * 40, 0, 0)),
-        "idler_front": (STEP_IDLER, 1, 2, (sx * 40, 0, 0)),
+        "spur2": (STEP_REAR, 0, 2, (0, 0, -40)),
+        "rear_shaft": (STEP_REAR, 1, 2, (sx * 70, 0, 0)),
         "outer_brace": (STEP_BRACE, 0, 1, (sx * 40, 0, 0)),
         "yoke": (STEP_YOKE, 0, 1, (-sx * 8, 0, 45)),
     }
@@ -93,7 +94,10 @@ def main():
         "<!--__BOM__-->": bom_table(data["bom"]["parts"]),
         "__PARTS_TOTAL__": str(total),
         "__CLIPS__": str(tracks["c_clips"]),
-        "__PINS__": str(tracks["track_pins"]["count"]),
+        "__SLOT__": f'{tracks["link_lock"]["slot_mm"]:.1f}',
+        "__JOINT__": f'{abs(tracks["link_lock"]["chain_joint_deg"][0]):.0f}',
+        "__UNLOCK__": str(abs(tracks["link_lock"]["unlock_windows_deg"][0][1])),
+        "__SPARE__": str(args.spare_links),
         "__LINKS__": str(tracks["links_per_side"]),
         "__TRAVEL__": f'{tracks["travel_per_turntable_rev_mm"]:.0f}',
         "__RATIO__": f'{tracks["crown"]["ratio"]:.2f}',

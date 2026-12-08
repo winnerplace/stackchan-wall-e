@@ -64,15 +64,15 @@
    "cw_mm": 0.24
   },
   "top": {
-   "ccw_deg": 2.15,
+   "ccw_deg": 2.17,
    "ccw_mm": 0.26,
-   "cw_deg": 2.12,
+   "cw_deg": 2.13,
    "cw_mm": 0.26
   },
   "front": {
-   "ccw_deg": 2.65,
+   "ccw_deg": 2.68,
    "ccw_mm": 0.28,
-   "cw_deg": 2.69,
+   "cw_deg": 2.71,
    "cw_mm": 0.28
   }
  },
@@ -95,50 +95,72 @@
   "0.50": 0.0,
   "0.75": 0.0
  },
- "bend_free_deg": [
-  -90,
-  68
- ],
+ "link_lock": {
+  "slot_mm": 1.4,
+  "bar_mm": [
+   1.9,
+   0.9
+  ],
+  "hook_bore_mm": 2.1999999999999997,
+  "unlock_windows_deg": [
+   [
+    -109,
+    -71
+   ],
+   [
+    71,
+    109
+   ]
+  ],
+  "bend_free_deg": [
+   -158,
+   68
+  ],
+  "chain_joint_deg": [
+   -57.3,
+   0.0
+  ],
+  "min_lock_margin_mm": 0.13,
+  "straight_lock_margin_mm": 0.25,
+  "insertion_slide_max_overlap_mm3": 0.0,
+  "all_joints_locked": true,
+  "back_bend_stops_before_unlock": true,
+  "assembly_fold_reachable": true
+ },
  "rotating_sweep_hits": [],
  "turntable_clearance_hits": [],
  "mated_overlap_mm3": {
   "outer_brace_R/side_plate_R": -0.0,
-  "rear_shaft_L/side_plate_L": 0.0,
-  "rear_shaft_R/side_plate_R": 0.0,
-  "rear_shaft_R/sprocket_R": 0.0,
-  "deck/side_plate_L": 0.0,
-  "idler_front_R/side_plate_R": 0.0,
-  "axle/pinion": 0.0,
-  "side_plate_R/yoke_R": -0.0,
   "outer_brace_L/side_plate_L": 0.0,
-  "axle/side_plate_L": 0.0,
-  "side_plate_L/yoke_L": -0.0,
-  "axle/side_plate_R": 0.0,
-  "outer_brace_L/rear_shaft_L": 0.0,
+  "rear_shaft_R/side_plate_R": 0.0,
   "axle/spur1_L": 0.0,
-  "deck/turntable": 0.0,
-  "rear_shaft_L/spur2_L": 0.0,
-  "axle/spur1_R": 0.0,
-  "idler_top_L/side_plate_L": 0.0,
-  "outer_brace_R/rear_shaft_R": 0.0,
-  "rear_shaft_R/spur2_R": 0.0,
-  "deck/side_plate_R": -0.0,
   "idler_front_L/side_plate_L": 0.0,
+  "deck/turntable": 0.0,
+  "rear_shaft_R/spur2_R": 0.0,
+  "rear_shaft_L/spur2_L": 0.0,
+  "idler_front_R/side_plate_R": 0.0,
+  "axle/side_plate_R": 0.0,
+  "side_plate_R/yoke_R": -0.0,
+  "deck/side_plate_L": 0.0,
+  "outer_brace_L/rear_shaft_L": 0.0,
+  "axle/side_plate_L": 0.0,
+  "rear_shaft_R/sprocket_R": 0.0,
+  "idler_top_R/side_plate_R": 0.0,
+  "axle/pinion": 0.0,
+  "deck/side_plate_R": -0.0,
+  "side_plate_L/yoke_L": -0.0,
+  "rear_shaft_L/side_plate_L": 0.0,
+  "axle/spur1_R": 0.0,
   "rear_shaft_L/sprocket_L": 0.0,
-  "idler_top_R/side_plate_R": 0.0
+  "idler_top_L/side_plate_L": 0.0,
+  "outer_brace_R/rear_shaft_R": 0.0
  },
  "interference": [],
  "chain_closing_pair_overlap_mm3": {
-  "R": 1.748,
-  "L": 1.748
+  "R": 3.392,
+  "L": 3.392
  },
  "c_clips": 12,
- "track_pins": {
-  "count": 56,
-  "diameter_mm": 1.75,
-  "length_mm": 12.0,
-  "material": "PLA 필라멘트"
- },
  "bed_contact_mm2": {
   "turntable_crown46_posts_x1": 242.8,
   "pinion12_x1": 128.7,
@@ -154,7 +176,7 @@
   "idler_front6_x2": 131.0,
   "axle_x1": 306.4,
   "rear_shaft_x2": 77.8,
-  "track_link_x56": 13.9
+  "track_link_x56": 18.0
  },
  "stackchan_lift_hits": {},
  "post_vs_base_overlap_mm3": -0.0,
@@ -174,6 +196,6 @@
   "idler_front6_x2": 0.785,
   "axle_x1": 2.703,
   "rear_shaft_x2": 0.809,
-  "track_link_x56": 0.165
+  "track_link_x56": 0.179
  }
 }

@@ -3,13 +3,13 @@
   "plate": 1,
   "name": "Frame",
   "filament": 1,
-  "parts": 61,
+  "parts": 65,
   "contents": {
    "Deck": 1,
    "Side plate R": 1,
    "Side plate L": 1,
    "Outer brace": 2,
-   "Track link": 56
+   "Track link": 60
   }
  },
  {
@@ -38,5 +38,8 @@
    "Rear hex shaft": 2,
    "C-clip": 12
   }
+ },
+ {
+  "spare_track_links": 4
  }
 ]

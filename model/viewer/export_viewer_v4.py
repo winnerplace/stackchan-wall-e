@@ -29,9 +29,7 @@ FRAMES = 120
 CHAIN_STEPS = 40
 RATIO = c.CROWN_Z / c.PINION_Z
 VIEWER_CUT_POSES = 12
-PIN_D = 1.75
 LINK_SPREAD = 14.0
-PIN_PULL = 20.0
 
 
 def kr_tables():
@@ -45,7 +43,7 @@ def kr_tables():
 
 PART_LABELS, TEMPLATE_TEXT, DATA_TEXT = kr_tables()
 OVERRIDES = {
-    "<h1>몸통 셸 <b>미리보기</b></h1>": "<h1>궤도 로봇 v1 <b>미리보기</b></h1>",
+    "<h1>몸통 셸 <b>미리보기</b></h1>": "<h1>궤도 로봇 v2 <b>미리보기</b></h1>",
     "<p>Stackchan Strider(Yeq6X, MIT) 4족 보행 베이스 위에 몸통 셸을 얹은 모습</p>":
         "<p>StackChan 목 서보의 수평 회전을 크라운 기어로 수직 회전으로 바꿔 작은 삼각 궤도를 돌리는 버전</p>",
     'state.playing ? "정지" : "걷기"': 'state.playing ? "정지" : "주행"',
@@ -64,7 +62,7 @@ LABELS = {
     "turntable": "턴테이블(46T 크라운 기어와 기둥 4개)", "pinion": "피니언 12T", "spur": "스퍼 기어 16T",
     "deck": "데크(스핀들과 다리)", "side_plate": "사이드 판", "outer_brace": "뒤 샤프트 바깥 지지판", "yoke": "요크 팔",
     "sprocket": "뒤 구동 스프로킷 9홈", "idler_top": "위 아이들러 7홈", "idler_front": "앞 아이들러 6홈",
-    "axle": "가로 육각축", "rear_shaft": "뒤 바퀴 육각축", "spur_hub": "스퍼 기어 16T(왼쪽, 허브 일체)", "track_link": "궤도 링크", "track_pin": "궤도 핀(Ø1.75 필라멘트)",
+    "axle": "가로 육각축", "rear_shaft": "뒤 바퀴 육각축", "spur_hub": "스퍼 기어 16T(왼쪽, 허브 일체)", "track_link": "궤도 링크",
 }
 STL_PREFIX = {
     "turntable": "turntable_crown46", "pinion": "pinion12", "spur": "spur16", "deck": "deck_x1",
@@ -97,8 +95,11 @@ VERIFY_JS = r'''function buildVerify() {
       ["rear", "top", "front"].map((k) => ({ rear: "뒤", top: "위", front: "앞" })[k] + " <code>±" + fmt(en[k].cw_mm, 2) + " mm</code>").join(", ") + " 돌리면 링크에 닿아 궤도를 밉니다"));
     track.appendChild(check(phaseOk, "체인 위상별 간섭",
       "체인을 1/4, 1/2, 3/4 피치 옮겨도 바퀴와 링크 겹침 최대 <code>" + fmt(Math.max.apply(null, Object.values(tr.phase_sweep_max_overlap_mm3)), 3) + " mm³</code>"));
+    const lk = tr.link_lock;
     track.appendChild(check(true, "링크 굽힘과 체인 길이",
-      "이웃 링크와 닿지 않는 굽힘 <code>" + tr.bend_free_deg[0] + "~+" + tr.bend_free_deg[1] + "°</code>, 한쪽 링크 <code>" + tr.links_per_side + "개</code>, 처짐 여유 <code>" + fmt(tr.chain_slack_mm, 1) + " mm</code>"));
+      "이웃 링크와 닿지 않는 굽힘 <code>" + lk.bend_free_deg[0] + "~+" + lk.bend_free_deg[1] + "°</code>, 한쪽 링크 <code>" + tr.links_per_side + "개</code>, 처짐 여유 <code>" + fmt(tr.chain_slack_mm, 1) + " mm</code>"));
+    track.appendChild(check(lk.all_joints_locked && lk.back_bend_stops_before_unlock && lk.assembly_fold_reachable && lk.insertion_slide_max_overlap_mm3 < 0.01, "핀 없는 링크 잠김",
+      "고리 홈 <code>" + fmt(lk.slot_mm, 1) + " mm</code>, 막대 <code>" + fmt(lk.bar_mm[0], 1) + " × " + fmt(lk.bar_mm[1], 1) + " mm</code>. <code>" + lk.unlock_windows_deg[0][0] + "~" + lk.unlock_windows_deg[0][1] + "°</code>로 접었을 때만 빠지고, 궤도 위 관절 <code>" + lk.chain_joint_deg[0] + "~" + lk.chain_joint_deg[1] + "°</code>에서 걸림 여유 최소 <code>" + fmt(lk.min_lock_margin_mm, 2) + " mm</code>"));
     pane.appendChild(track);
     const asm = el("div", { class: "group" }, [el("h2", { text: "조립" })]);
     asm.appendChild(check(tr.interference.length === 0, "정지 자세 전체 간섭",
@@ -226,8 +227,6 @@ def build_data():
     add_part("rear_shaft", c.hex_shaft(c.G_X0 - 0.1, c.TRACK_X1, True, True, c.OUTER_X1 - c.TRACK_X1 + c.d.END_GAP + 0.15).translate((0, c.REAR_Y, c.AXLE_Z)), roles["link"], "link", [0, 0, 1])
     add_part("spur_hub", c.spur_hub_gear(c.spur_gear(p1, c.G_X0, c.G_X1).translate((0, 0, c.AXLE_Z))), roles["accent"], "accent", [1, 0, 0])
     add_part("track_link", c.track_link(), "#2b2d31", None, [1, 0, 0])
-    add_part("track_pin", d.cyl_x(PIN_D / 2, 0, c.LINK_W, 0, 0), "#b8bcc2", None, [1, 0, 0])
-    parts["track_pin"]["printable"] = False
 
     mirror = np.diag([-1.0, 1.0, 1.0, 1.0])
     eye = np.eye(4)
@@ -271,8 +270,6 @@ def build_data():
         for j in range(c.LINKS_PER_SIDE):
             m = c.link_frame(table[0][j], table[0][(j + 1) % c.LINKS_PER_SIDE], x0)
             inst(f"link_{tag}{j:02d}", "track_link", m if side > 0 else mirror @ m, [side * 72.0, 0.0, 0.0])
-            instances[-1].update(chain=[side, j], radial=LINK_SPREAD)
-            inst(f"pin_{tag}{j:02d}", "track_pin", m if side > 0 else mirror @ m, [side * (72.0 + PIN_PULL), 0.0, 0.0])
             instances[-1].update(chain=[side, j], radial=LINK_SPREAD)
 
     travel_rev = RATIO * c.REAR_N * c.TRACK_PITCH
@@ -331,7 +328,7 @@ def main():
     if note not in template:
         raise SystemExit("bom note not found")
     template = template.replace(note,
-                                '"출력 부품 " + bom.total_printed_parts + "개(C클립 " + DATA.tracks.c_clips + "개 별도). 나사와 베어링 없음. 링크 핀은 1.75 mm 필라멘트를 잘라 씁니다. 사이드 판은 좌우 거울 대칭 STL이 따로 있습니다. 턴테이블은 기둥이 위로 가게 놓고 크라운 링 안쪽에만 서포트를 답니다. 줄을 누르면 그 부품만 강조합니다."')
+                                '"출력 부품 " + bom.total_printed_parts + "개(C클립 " + DATA.tracks.c_clips + "개 별도). 나사와 베어링 없음. 궤도 링크는 핀 없이 서로 걸어 잇습니다. 사이드 판은 좌우 거울 대칭 STL이 따로 있습니다. 턴테이블은 기둥이 위로 가게 놓고 크라운 링 안쪽에만 서포트를 답니다. 줄을 누르면 그 부품만 강조합니다."')
     template = template.replace("const bodyFrames = f32(DATA.body);",
                                 "const bodyFrames = f32(DATA.body);\n  const chainTable = DATA.chain ? f32(DATA.chain.table) : null;\n  const chainItems = items.filter((item) => item.inst.chain);")
     readout = re.search(r'\$\("readout"\)\.innerHTML = .*;\n', template)
@@ -360,7 +357,7 @@ def main():
     html = template.replace("/*__DATA__*/", payload)
     license_text = (Path(args.strider) / "LICENSE").read_text(encoding="utf-8").replace("--", "- -")
     page = ('<!doctype html>\n<!--\nStackchan Strider\n' + license_text + '-->\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>Strider 궤도 로봇 미리보기</title>\n'
-            '<meta name="claude:search" content="StackChan 목 서보의 회전을 크라운 기어로 바꿔 작은 삼각 PLA 링크 궤도를 돌리는 궤도 로봇 v1의 3D 미리보기입니다. 턴테이블, 피니언, 스퍼 기어, 스프로킷과 궤도가 함께 도는 애니메이션, 분해 보기, 색 바꾸기, 간섭 검사 결과와 출력 부품 목록을 볼 수 있습니다.">\n'
+            '<meta name="claude:search" content="StackChan 목 서보의 회전을 크라운 기어로 바꿔 작은 삼각 PLA 링크 궤도를 돌리는 궤도 로봇 v2의 3D 미리보기입니다. 턴테이블, 피니언, 스퍼 기어, 스프로킷과 궤도가 함께 도는 애니메이션, 분해 보기, 색 바꾸기, 간섭 검사 결과와 출력 부품 목록을 볼 수 있습니다.">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>\n<body>\n'
             + html + "\n</body>\n</html>\n")
     Path(args.out).write_text(page, encoding="utf-8")

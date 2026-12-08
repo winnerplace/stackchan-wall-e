@@ -12,6 +12,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--strider", required=True)
 parser.add_argument("--stl", required=True)
 parser.add_argument("--out", required=True)
+parser.add_argument("--spare-links", type=int, default=4)
 args = parser.parse_args()
 
 STRIDER = Path(args.strider)
@@ -59,6 +60,9 @@ def load_parts() -> dict:
             raise SystemExit(f"unknown STL: {path.name}")
         found[stem] = (trimesh.load(path), int(count))
     found["clip"] = (trimesh.load(STRIDER / "print" / "stl" / "clip_x22.stl"), CLIP_COUNT)
+    if "track_link" in found:
+        mesh, count = found["track_link"]
+        found["track_link"] = (mesh, count + args.spare_links)
     missing = set(PARTS) - set(found)
     if missing:
         raise SystemExit(f"missing STL: {sorted(missing)}")
@@ -78,7 +82,7 @@ def write_project(path: Path, plates: list) -> None:
              'xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06">',
              f' <metadata name="Application">BambuStudio-{sb.BS_VERSION}</metadata>',
              ' <metadata name="BambuStudio:3mfVersion">1</metadata>',
-             ' <metadata name="Title">StackChan Wall-E style tracks v4</metadata>',
+             ' <metadata name="Title">StackChan tracked robot v2</metadata>',
              " <resources>"]
     items, config, plate_config, assemble = [], ['<?xml version="1.0" encoding="UTF-8"?>', "<config>"], [], []
     next_id = 1
@@ -145,6 +149,7 @@ def main() -> None:
             for key, *_ in plate:
                 counts[PARTS[key][0]] = counts.get(PARTS[key][0], 0) + 1
             report.append(dict(plate=len(plates), name=name, filament=SLOT[role], parts=len(plate), contents=counts))
+    report.append(dict(spare_track_links=args.spare_links))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     write_project(out, plates)
