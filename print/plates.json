@@ -1,0 +1,42 @@
+[
+ {
+  "plate": 1,
+  "name": "Frame",
+  "filament": 1,
+  "parts": 61,
+  "contents": {
+   "Deck": 1,
+   "Side plate R": 1,
+   "Side plate L": 1,
+   "Outer brace": 2,
+   "Track link": 56
+  }
+ },
+ {
+  "plate": 2,
+  "name": "Accent",
+  "filament": 2,
+  "parts": 12,
+  "contents": {
+   "Turntable (crown 46T + posts)": 1,
+   "Rear sprocket 9": 2,
+   "Top idler 7": 2,
+   "Spur 16T": 3,
+   "Spur 16T + hub (left)": 1,
+   "Pinion 12T": 1,
+   "Front idler 6": 2
+  }
+ },
+ {
+  "plate": 3,
+  "name": "Shafts + clips",
+  "filament": 3,
+  "parts": 17,
+  "contents": {
+   "Yoke arm": 2,
+   "Cross hex axle": 1,
+   "Rear hex shaft": 2,
+   "C-clip": 12
+  }
+ }
+]

@@ -1,0 +1,467 @@
+<!doctype html>
+<!--__LICENSE__-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>궤도 로봇 v1 조립 설명서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="StackChan 목 서보 하나로 좌우 링크 궤도를 돌리는 궤도 로봇 v1의 단계별 조립 설명서입니다. 스크롤하면 3D 조립 애니메이션이 함께 진행됩니다.">
+<style>
+:root {
+  --bench: #e9ecef; --card: #f8f9fa; --ink: #1d232c; --ink-soft: #5b6573; --line: #cfd5dc;
+  --signal: #cf2e25; --note: #fbe9e7; --note-ink: #7a1d17;
+  --chassis: #2d3340; --accent: #e53a2f; --link: #d6d9dc; --gold: #c9a227;
+  --font-body: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bench: #12151a; --card: #1b2027; --ink: #e6e9ee; --ink-soft: #98a2b1; --line: #2e3540; --signal: #ff6257; --note: #33181a; --note-ink: #ffc9c4; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bench); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.75; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100dvh; }
+.stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.now { position: absolute; left: 16px; top: 14px; font: 600 12px var(--font-data); letter-spacing: 0.08em; color: var(--ink-soft); pointer-events: none; }
+.now b { color: var(--ink); }
+.hint { position: absolute; right: 14px; bottom: 12px; font-size: 11px; color: var(--ink-soft); pointer-events: none; }
+.fail { position: absolute; inset: 40% 10% auto; text-align: center; color: var(--ink-soft); }
+.steps { padding: 0 28px 30vh 8px; }
+.step { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; }
+.step.long { min-height: 300vh; align-items: flex-start; }
+.step.long .card { position: sticky; top: 12vh; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; width: 100%; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); }
+.eyebrow { margin: 0 0 4px; font: 600 12px var(--font-data); letter-spacing: 0.08em; color: var(--signal); }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.3; }
+h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; }
+.lead { color: var(--ink-soft); margin: 0 0 14px; }
+ol, ul { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.facts div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.facts dt { font-size: 12px; color: var(--ink-soft); }
+.facts dd { margin: 0; font: 600 18px var(--font-data); }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.chips li { margin: 0; padding: 2px 10px 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.chips li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--ink-soft)); }
+.chips .chassis { --c: var(--chassis); } .chips .accent { --c: var(--accent); } .chips .link { --c: var(--link); } .chips .gold { --c: var(--gold); } .chips .buy { --c: transparent; border-style: dashed; }
+.chips b { font-family: var(--font-data); font-weight: 600; }
+.tip { background: var(--note); color: var(--note-ink); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 12px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--ink-soft); font-size: 12px; }
+td.num, th.num { text-align: right; font-family: var(--font-data); white-space: nowrap; }
+.cue { color: var(--ink-soft); font-size: 13px; margin: 0; }
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .stage { height: 46vh; height: 46svh; z-index: 2; background: var(--bench); }
+  .steps { padding: 0 12px 20vh; }
+  .step { min-height: 70vh; min-height: 70svh; align-items: flex-start; padding-top: 12px; }
+  .step.long { min-height: 200vh; }
+  .step.long .card { top: 48svh; }
+  h1 { font-size: 25px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="stage" aria-label="조립 3D 애니메이션">
+    <canvas id="view"></canvas>
+    <div class="now" id="now"><b>완성</b></div>
+    <div class="hint">드래그해서 돌려 볼 수 있습니다</div>
+    <div class="fail" id="fail" hidden>3D 화면을 시작하지 못했습니다. WebGL을 쓸 수 있는 브라우저에서 열어 주십시오. 설명은 그대로 읽을 수 있습니다.</div>
+  </div>
+  <main class="steps">
+    <section class="step" data-label="완성">
+      <div class="card">
+        <p class="eyebrow">조립 설명서</p>
+        <h1>궤도 로봇 v1</h1>
+        <p class="lead">StackChan 목 서보 하나로 좌우 궤도를 함께 돌리는 3D 프린트 베이스입니다. 나사와 접착제 없이 끼움과 C클립으로 조립합니다.</p>
+        <dl class="facts">
+          <div><dt>출력 부품</dt><dd>__PARTS_TOTAL__개</dd></div>
+          <div><dt>C클립</dt><dd>__CLIPS__개</dd></div>
+          <div><dt>궤도 핀(필라멘트)</dt><dd>__PINS__개</dd></div>
+          <div><dt>전체 폭</dt><dd>__WIDTH__ mm</dd></div>
+        </dl>
+        <p class="cue">아래로 스크롤하면 조립이 시작됩니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="부품">
+      <div class="card">
+        <p class="eyebrow">준비</p>
+        <h2>부품 출력과 준비물</h2>
+        <p>STL 파일 이름 끝의 <code>_xN</code>이 출력 수량입니다. 모든 STL은 출력 방향으로 저장되어 있으므로 슬라이서에서 자동 방향 맞춤을 쓰지 마십시오.</p>
+        <table>
+          <thead><tr><th>부품</th><th class="num">수량</th><th class="num">크기(mm)</th></tr></thead>
+          <tbody>
+<!--__BOM__-->
+          </tbody>
+        </table>
+        <ul class="chips">
+          <li class="buy">C클립 <b>×__CLIPS__</b></li>
+          <li class="buy">Ø1.75 PLA 필라멘트 12 mm <b>×__PINS__</b></li>
+        </ul>
+        <p class="tip">C클립은 Strider 원본의 <code>print/stl/clip_x22.stl</code>과 같은 규격입니다. 탄성이 필요하므로 PETG로 출력하는 편이 좋습니다. 턴테이블은 크라운 이끝이 베드에 닿으므로 슬라이서의 첫 층 퍼짐 보정(elephant foot compensation)을 0.15 mm로 켜 둡니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="1단계">
+      <div class="card">
+        <p class="eyebrow">1단계 / 10</p>
+        <h2>데크에 왼쪽 측판을 끼웁니다</h2>
+        <ol>
+          <li>데크를 스핀들(가운데 작은 원기둥)이 위로 오게 놓습니다.</li>
+          <li>데크 앞뒤 브리지 끝의 페그 2개를 왼쪽 측판의 아래쪽 구멍 2개에 안쪽에서 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="chassis">데크 <b>×1</b></li><li class="chassis">측판 L <b>×1</b></li></ul>
+        <p class="tip">측판은 L과 R이 거울 대칭으로 따로 있습니다. 아이들러 축과 고정 기둥이 <strong>바깥</strong>을 향하게 놓습니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="2단계">
+      <div class="card">
+        <p class="eyebrow">2단계 / 10</p>
+        <h2>기어를 자리에 놓고 오른쪽 측판을 끼웁니다</h2>
+        <ol>
+          <li>허브 일체형 스퍼를 데크 아래로 넣어, 기어 쪽이 왼쪽 측판 안쪽에 닿게 놓습니다. 긴 허브는 오른쪽을 향합니다.</li>
+          <li>피니언을 허브 끝 옆에 놓습니다. 이가 있는 쪽이 허브 쪽(왼쪽)입니다.</li>
+          <li>일반 스퍼 1개를 피니언 원통 끝 옆에 놓습니다.</li>
+          <li>오른쪽 측판을 데크의 오른쪽 페그 2개에 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="accent">허브 일체형 스퍼 <b>×1</b></li><li class="accent">피니언 12T <b>×1</b></li><li class="accent">스퍼 16T <b>×1</b></li><li class="chassis">측판 R <b>×1</b></li></ul>
+        <p class="tip">이 단계에서는 육각 구멍들이 대략 한 줄로 오게만 놓습니다. 정렬은 다음 단계에서 축이 맞춥니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="3단계">
+      <div class="card">
+        <p class="eyebrow">3단계 / 10</p>
+        <h2>가로 육각축을 꽂습니다</h2>
+        <ol>
+          <li>가로 육각축을 오른쪽 측판 바깥에서 꽂습니다. 스퍼, 피니언, 허브 일체형 스퍼, 왼쪽 측판 순으로 통과합니다.</li>
+          <li>양 끝의 홈에 C클립을 옆에서 밀어 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="link">가로 육각축 <b>×1</b></li><li class="buy">C클립 <b>×2</b></li></ul>
+        <p class="tip">축이 중간에 걸리면 걸린 기어를 손으로 돌려 육각 방향을 맞춥니다. 축이 끝까지 들어가면 피니언과 두 스퍼가 함께 돕니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="4단계">
+      <div class="card">
+        <p class="eyebrow">4단계 / 10</p>
+        <h2>뒤 바퀴축을 조립합니다 (양쪽)</h2>
+        <ol>
+          <li>스퍼 16T를 측판 안쪽 뒤 구멍 앞에 대고, 앞쪽 스퍼와 이가 맞물리게 놓습니다.</li>
+          <li>뒤 구동 스프로킷(9홈)을 측판 바깥 뒤 구멍에 댑니다.</li>
+          <li>뒤 샤프트를 바깥에서 꽂아 스프로킷, 측판, 스퍼를 차례로 통과시킵니다.</li>
+          <li>안쪽 끝 홈에 C클립을 끼웁니다. 바깥 끝 클립은 7단계에서 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="accent">스퍼 16T <b>×2</b></li><li class="accent">뒤 스프로킷 9홈 <b>×2</b></li><li class="link">뒤 샤프트 <b>×2</b></li><li class="buy">C클립 <b>×2</b></li></ul>
+      </div>
+    </section>
+
+    <section class="step" data-label="5단계">
+      <div class="card">
+        <p class="eyebrow">5단계 / 10</p>
+        <h2>아이들러를 끼웁니다 (양쪽)</h2>
+        <ol>
+          <li>위 아이들러(7홈)를 측판 위쪽 축에, 앞 아이들러(6홈)를 앞쪽 축에 끼웁니다.</li>
+          <li>축 끝 홈에 C클립을 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="accent">위 아이들러 7홈 <b>×2</b></li><li class="accent">앞 아이들러 6홈 <b>×2</b></li><li class="buy">C클립 <b>×4</b></li></ul>
+        <p class="tip">두 아이들러는 홈 수가 다릅니다. 지름이 조금 더 큰 쪽이 위 아이들러입니다.</p>
+      </div>
+    </section>
+
+    <section class="step long" data-label="6단계">
+      <div class="card">
+        <p class="eyebrow">6단계 / 10</p>
+        <h2>궤도를 이어 바퀴에 감습니다 (양쪽)</h2>
+        <ol>
+          <li>필라멘트를 12 mm 길이로 __PINS__개 자릅니다.</li>
+          <li>링크 A의 양옆 너클 사이에 링크 B의 가운데 너클을 넣고, 세 구멍이 한 줄이 되면 핀을 밀어 넣습니다.</li>
+          <li>이렇게 링크 __LINKS__개를 이어 띠를 만듭니다. 마지막 한 칸은 아직 잇지 않습니다.</li>
+          <li>바깥 돌기(그라우저)가 바깥을 향하게 띠를 뒤 스프로킷, 위 아이들러, 앞 아이들러에 감습니다.</li>
+          <li>띠의 두 끝을 맞대고 마지막 핀으로 고리를 닫습니다.</li>
+        </ol>
+        <ul class="chips"><li class="chassis">궤도 링크 <b>×__LINKS__ ×2</b></li><li class="buy">궤도 핀 <b>×__PINS__</b></li></ul>
+        <p class="tip">핀은 가운데 너클(Ø1.8)에 꽉 끼고, 양옆 너클(Ø2.0) 안에서 돕니다. 너무 빡빡하면 1.8 mm 드릴로 구멍을 한 번 뚫습니다. 핀이 헐거우면 핀 양끝을 인두로 녹여 막습니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="7단계">
+      <div class="card">
+        <p class="eyebrow">7단계 / 10</p>
+        <h2>바깥 지지판을 끼웁니다 (양쪽)</h2>
+        <ol>
+          <li>지지판의 두 구멍을 측판 고정 기둥 끝과 뒤 샤프트 끝에 함께 끼웁니다.</li>
+          <li>기둥 끝과 뒤 샤프트 끝의 홈에 C클립을 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="chassis">바깥 지지판 <b>×2</b></li><li class="buy">C클립 <b>×4</b></li></ul>
+        <p class="tip">지지판이 뒤 샤프트의 바깥 끝을 잡아 주므로, 궤도 장력이 걸려도 스프로킷이 기울지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="8단계">
+      <div class="card">
+        <p class="eyebrow">8단계 / 10</p>
+        <h2>턴테이블을 얹습니다</h2>
+        <ol>
+          <li>크라운 이가 아래를 향하게 들고, 가운데 구멍을 데크 스핀들에 맞춰 내립니다.</li>
+          <li>턴테이블을 손으로 돌려 봅니다. 크라운 이가 피니언을 돌리고 좌우 궤도가 함께 움직이면 맞물린 것입니다.</li>
+        </ol>
+        <ul class="chips"><li class="accent">턴테이블(크라운 46T, 기둥 일체) <b>×1</b></li></ul>
+        <p class="tip">턴테이블은 반드시 요크 팔보다 먼저 얹습니다. 요크 팔을 단 뒤에는 턴테이블이 들어가지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="9단계">
+      <div class="card">
+        <p class="eyebrow">9단계 / 10</p>
+        <h2>요크 팔을 끼웁니다 (양쪽)</h2>
+        <ol>
+          <li>요크 팔을 측판 안쪽에 대고, 둥근 패드가 안쪽을 향하게 세웁니다.</li>
+          <li>바깥으로 밀어 페그 2개를 측판 위쪽 구멍에 끼웁니다.</li>
+        </ol>
+        <ul class="chips"><li class="gold">요크 팔 <b>×2</b></li></ul>
+        <p class="tip">좌우 패드가 다음 단계에서 StackChan 머리를 잡아 줍니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="10단계">
+      <div class="card">
+        <p class="eyebrow">10단계 / 10</p>
+        <h2>StackChan을 꽂습니다</h2>
+        <ol>
+          <li>StackChan 받침대 바닥의 구멍 4개를 턴테이블 기둥 4개에 맞춰 내려 꽂습니다.</li>
+          <li>머리가 좌우 패드 사이에 들어갔는지 확인합니다.</li>
+        </ol>
+        <ul class="chips"><li class="buy">StackChan(M5Stack 제품판) <b>×1</b></li></ul>
+        <p class="tip">머리는 패드에 막혀 좌우로 돌지 못하고, 위아래로만 끄덕일 수 있습니다. 충전할 때는 그대로 들어 올려 빼냅니다.</p>
+      </div>
+    </section>
+
+    <section class="step" data-label="완성">
+      <div class="card">
+        <p class="eyebrow">완성</p>
+        <h2>목을 돌리면 궤도가 굴러갑니다</h2>
+        <ol>
+          <li>목(요) 서보를 계속 돌리면 머리는 패드에 막혀 돌지 못하므로, 대신 받침대와 턴테이블이 돕니다.</li>
+          <li>크라운 46T가 피니언 12T를 __RATIO__배 빠르게 돌리고, 스퍼 16T 두 쌍이 이 회전을 좌우 뒤 스프로킷에 1:1로 넘깁니다.</li>
+          <li>턴테이블이 한 바퀴 돌 때 궤도는 약 __TRAVEL__ mm 나아갑니다(미끄럼이 없을 때).</li>
+        </ol>
+        <p class="tip">Strider 펌웨어로 목 서보를 연속 회전시키면 움직입니다. 방향이 반대로 나오면 조작 페이지의 전진과 후진을 바꿔 누릅니다. 주행 중에는 받침대가 계속 돌므로 USB 케이블을 빼 둡니다.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="application/json" id="guide-data">/*__DATA__*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const DATA = JSON.parse($("guide-data").textContent);
+  const sections = Array.from(document.querySelectorAll(".step"));
+  const STEPS = DATA.steps;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  const f32 = (b64) => { const bin = atob(b64), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return new Float32Array(out.buffer); };
+  const u32 = (b64) => { const bin = atob(b64), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return new Uint32Array(out.buffer); };
+
+  const state = { step: 0, p: 0, dragAz: 0, dragPol: 0, turn: 0 };
+  function readScroll() {
+    const mid = window.innerHeight * 0.5;
+    let step = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) step = i; });
+    const r = sections[step].getBoundingClientRect();
+    const span = Math.max(1, r.height - window.innerHeight * 0.5);
+    state.p = clamp((mid - r.top) / span);
+    if (step !== state.step) { state.dragAz = 0; state.dragPol = 0; }
+    state.step = step;
+    $("now").innerHTML = "<b>" + sections[step].dataset.label + "</b>";
+  }
+  window.addEventListener("scroll", readScroll, { passive: true });
+
+  if (!window.THREE) { $("fail").hidden = false; return; }
+  const canvas = $("view");
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { $("fail").hidden = false; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 5, 4000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75);
+  sun.position.set(160, 320, 120);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -180, right: 180, top: 180, bottom: -180, near: 50, far: 800 });
+  scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  const world = new THREE.Group();
+  world.rotation.x = -Math.PI / 2;
+  scene.add(world);
+  const body = new THREE.Group();
+  body.matrixAutoUpdate = false;
+  const L = DATA.level;
+  body.matrix.set(L[0], L[1], L[2], L[3], L[4], L[5], L[6], L[7], L[8], L[9], L[10], L[11], 0, 0, 0, 1);
+  world.add(body);
+
+  function geometryOf(part) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(f32(part.v), 3));
+    g.setIndex(new THREE.BufferAttribute(u32(part.i), 1));
+    const flat = g.toNonIndexed();
+    flat.computeVertexNormals();
+    return flat;
+  }
+  const geometries = {};
+  Object.keys(DATA.parts).forEach((k) => { geometries[k] = geometryOf(DATA.parts[k]); });
+  const GLOW = new THREE.Color(0xffb020);
+  const items = DATA.instances.map((inst) => {
+    const part = DATA.parts[inst.part];
+    const material = new THREE.MeshStandardMaterial({ color: part.color, flatShading: true, roughness: 0.62, metalness: 0.05, side: THREE.DoubleSide });
+    if (part.finish === "glass") { material.roughness = 0.15; material.metalness = 0.35; }
+    if (part.finish === "glow") { material.emissive = new THREE.Color(part.color); material.emissiveIntensity = 0.85; }
+    const mesh = new THREE.Mesh(geometries[inst.part], material);
+    mesh.matrixAutoUpdate = false;
+    mesh.castShadow = true;
+    body.add(mesh);
+    return { inst: inst, mesh: mesh, material: material, baseEmissive: material.emissive.clone(), baseIntensity: material.emissiveIntensity };
+  });
+  const chainTable = f32(DATA.chain.table);
+
+  function setMatrix(mesh, m, dx, dy, dz) {
+    mesh.matrix.set(m[0], m[1], m[2], m[3] + dx, m[4], m[5], m[6], m[7] + dy, m[8], m[9], m[10], m[11] + dz, 0, 0, 0, 1);
+  }
+  function spun(inst, turn) {
+    const s = inst.spin, m0 = inst.m;
+    if (!s) return m0;
+    const ang = turn * s.rate, co = Math.cos(ang), si = Math.sin(ang);
+    const r = s.axis === "x"
+      ? [1, 0, 0, 0, 0, co, -si, s.c[0] - co * s.c[0] + si * s.c[1], 0, si, co, s.c[1] - si * s.c[0] - co * s.c[1]]
+      : [co, -si, 0, s.c[0] - co * s.c[0] + si * s.c[1], si, co, 0, s.c[1] - si * s.c[0] - co * s.c[1], 0, 0, 1, 0];
+    const m = [];
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) {
+      let v = r[row * 4] * m0[col] + r[row * 4 + 1] * m0[4 + col] + r[row * 4 + 2] * m0[8 + col];
+      if (col === 3) v += r[row * 4 + 3];
+      m.push(v);
+    }
+    return m;
+  }
+  function chainMatrix(inst, turn) {
+    const ch = DATA.chain, total = turn * ch.rate;
+    const q = total / ch.pitch_ang, n = Math.floor(q), fr = q - n;
+    const sIdx = Math.min(ch.steps - 1, Math.floor(fr * ch.steps)), st = fr * ch.steps - sIdx, N = ch.links;
+    const pinAt = (k) => {
+      const o0 = (sIdx * N + k) * 2, o1 = ((sIdx + 1) * N + k) * 2;
+      return [chainTable[o0] * (1 - st) + chainTable[o1] * st, chainTable[o0 + 1] * (1 - st) + chainTable[o1 + 1] * st];
+    };
+    const side = inst.chain[0], j = inst.chain[1], k = (((j - n) % N) + N) % N;
+    const p = pinAt(k), q2 = pinAt((k + 1) % N);
+    let ty = q2[0] - p[0], tz = q2[1] - p[1];
+    const len = Math.hypot(ty, tz); ty /= len; tz /= len;
+    return { m: [side, 0, 0, side * ch.x0, 0, ty, -tz, p[0], 0, tz, ty, p[1]], ny: -tz, nz: ty };
+  }
+
+  function pose() {
+    const S = state.step, p = state.p, drive = S >= STEPS.drive, parts = S === STEPS.parts;
+    items.forEach((item) => {
+      const inst = item.inst, asm = inst.asm;
+      let dx = 0, dy = 0, dz = 0, glow = 0, visible = true, m = inst.m;
+      if (inst.chain) {
+        const cm = chainMatrix(inst, drive ? state.turn : 0);
+        m = cm.m;
+        if (parts) { const out = inst.radial || 0; dx = inst.ex[0]; dy = inst.ex[1] + cm.ny * out; dz = inst.ex[2] + cm.nz * out; }
+      } else if (drive) {
+        m = spun(inst, state.turn);
+      }
+      if (parts && !inst.chain) { dx = inst.ex[0]; dy = inst.ex[1]; dz = inst.ex[2]; }
+      if (S > STEPS.parts && S < STEPS.drive) {
+        if (asm.step > S) visible = false;
+        else if (asm.step === S) {
+          const t = (p - asm.start) / asm.span;
+          if (t <= 0) visible = false;
+          const away = 1 - easeOut(t);
+          dx = asm.origin[0] * away; dy = asm.origin[1] * away; dz = asm.origin[2] * away;
+          glow = t > 0 ? clamp(1.4 - t * 0.6) : 0;
+        }
+      }
+      item.mesh.visible = visible;
+      setMatrix(item.mesh, m, dx, dy, dz);
+      if (glow > 0) { item.material.emissive.copy(GLOW); item.material.emissiveIntensity = 0.45 * glow; }
+      else { item.material.emissive.copy(item.baseEmissive); item.material.emissiveIntensity = item.baseIntensity; }
+    });
+  }
+
+  const CAMERAS = [
+    { az: 2.35, pol: 1.15, r: 360, t: [0, 40, 0] },
+    { az: 2.35, pol: 1.0, r: 470, t: [0, 40, 0] },
+    { az: -2.25, pol: 1.05, r: 300, t: [0, 15, 0] },
+    { az: 2.55, pol: 1.3, r: 300, t: [0, 15, 0] },
+    { az: 1.95, pol: 1.1, r: 300, t: [0, 15, 0] },
+    { az: 0.85, pol: 1.15, r: 280, t: [20, 15, 10] },
+    { az: 1.6, pol: 1.25, r: 280, t: [30, 18, 0] },
+    { az: 1.55, pol: 1.2, r: 300, t: [30, 18, 0] },
+    { az: 1.15, pol: 1.2, r: 260, t: [40, 15, 10] },
+    { az: 2.45, pol: 0.95, r: 320, t: [0, 20, 0] },
+    { az: 2.6, pol: 1.1, r: 330, t: [0, 35, 0] },
+    { az: 2.6, pol: 1.15, r: 380, t: [0, 55, 0] },
+    { az: 2.2, pol: 1.2, r: 360, t: [0, 40, 0] },
+  ];
+  const view = { az: CAMERAS[0].az, pol: CAMERAS[0].pol, r: CAMERAS[0].r, t: new THREE.Vector3().fromArray(CAMERAS[0].t) };
+  function placeCamera() {
+    const c = CAMERAS[Math.min(state.step, CAMERAS.length - 1)], k = 0.06;
+    const az = c.az + state.dragAz + (state.step === 0 ? performance.now() * 0.00008 : 0);
+    view.az += (az - view.az) * k;
+    view.pol += (clamp(c.pol + state.dragPol, 0.15, 1.5) - view.pol) * k;
+    view.r += (c.r - view.r) * k;
+    view.t.lerp(new THREE.Vector3().fromArray(c.t), k);
+    camera.position.set(view.t.x + view.r * Math.sin(view.pol) * Math.sin(view.az), view.t.y + view.r * Math.cos(view.pol), view.t.z + view.r * Math.sin(view.pol) * Math.cos(view.az));
+    camera.lookAt(view.t);
+  }
+  let drag = null;
+  canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    state.dragAz -= (e.clientX - drag.x) * 0.008;
+    state.dragPol -= (e.clientY - drag.y) * 0.006;
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  const endDrag = () => { drag = null; canvas.style.cursor = "grab"; };
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(1, h);
+      camera.updateProjectionMatrix();
+    }
+  }
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (state.step >= STEPS.drive) state.turn += dt * 2 * Math.PI / 10;
+    resize();
+    pose();
+    placeCamera();
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  readScroll();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

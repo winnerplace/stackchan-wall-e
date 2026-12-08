@@ -1,0 +1,3 @@
+[submodule "vendor/stackchan-strider"]
+	path = vendor/stackchan-strider
+	url = https://github.com/Yeq6X/stackchan-strider.git
